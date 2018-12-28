@@ -37,7 +37,7 @@
   
  **双端链表**
  *  应用场景：  
-    1.实现列表类型 （重点） 
+    1.实现列表类型（重点）        
     2.事务模块使用双端链表来按顺序保存输入的命令  
     3.服务器模块使用双端链表来保存多个客户端  
     4.订阅/发送模块使用双端链表来保存订阅模式的多个客户端  
@@ -48,7 +48,21 @@
     对表头和表尾进行处理的复杂度为O(1)  
     O(1)时间内返回链表节点数量  
     注：所有特性由来可看listNode和list的定义  
-
+   ```C
+     typedef struct listNode {
+        struct listNode *prev;  // 前驱节点
+        struct listNode *next;  // 后继节点
+        void *value; // 值
+     } listNode;
+     typedef struct list {
+        listNode *head;  // 表头指针
+        listNode *tail;  // 表尾指针
+        unsigned long len;  // 节点数量
+        void *(*dup)(void *ptr);  // 复制函数
+        void (*free)(void *ptr);  // 释放函数
+        int (*match)(void *ptr, void *key);  // 比对函数
+     } list;
+   ```
 **字典**  
   * 又名映射或关联数组，由一集键值对组成  
   * 主要用途：  

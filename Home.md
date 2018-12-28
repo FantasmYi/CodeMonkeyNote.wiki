@@ -95,5 +95,5 @@
        实现有序集数据类型   
   *  实现方式：  
        跳跃表将指向有序集的score值和member域的指针作为元素，以score值（可重复）作为索引，对有序集进行排序。注：对比同一个元素需要同时检查它的score和member。每个节点带有高度为1的指针，可以实现从表尾到表头方向迭代。        
-      ![avatar](C:\Users\Lynn、\Pictures\Camera Roll\跳跃表.png)
+      ![](C:\Users\Lynn、\Pictures\Camera Roll\跳跃表.png)
               

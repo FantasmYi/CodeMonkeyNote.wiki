@@ -51,13 +51,16 @@
           2. 每个有序集元素以两个相邻的 ziplist 节点表示，第一个节点保存元素的 member 域，第二个元素保存元素的 score 域  
           3. 多个元素之间按 score 值从小到大排序，如果两个元素的 score 相同，那么按字典序对 member进行对比，决定那个元素排在前面，那个元素排在后面。    
    * SKIPLIST 编码的有序集：   
-          ```C
-          typedef struct zset {      
-             dict *dict;   // 字典  方便按成员查找等       
-             zskiplist *zsl;    // 跳跃表  方便顺序查找等             
-          } zset;         
+          ```C       
+ typedef struct zset {      
+    dict *dict;   // 字典  方便按成员查找等       
+    zskiplist *zsl;    // 跳跃表  方便顺序查找等             
+ } zset;         
           ```         
-       用结构体可见，zset 同时使用字典和跳跃表两个数据结构来保存有序集元素。         
+       用结构体可见，zset 同时使用字典和跳跃表两个数据结构来保存有序集元素。  
+
+# 参考资料   
+  * redis设计与实现（第一版） 黄健宏          
 
 
 
